@@ -1,12 +1,15 @@
 <?php
-require_once 'characterDetails.php';
-require_once 'playerCharacterSkillSet.php';
-require_once 'playerCharacterWeapon.php';
-require_once 'attributeMetadata.php';
-require_once 'rmFactor.php';
+require_once __DIR__ . '/../characterDetails.php';
+require_once __DIR__ . '/../playerCharacterSkillSet.php';
+require_once __DIR__ . '/../playerCharacterWeapon.php';
+require_once __DIR__ . '/../attributeMetadata.php';
+require_once __DIR__ . '/../rollModifier/rmFactor.php';
+require_once __DIR__ . '/../rollModifier/rmCategory.php';
 
 require_once __DIR__ . '/../../dbio/constants/characterClasses.php';
 require_once __DIR__ . '/../../dbio/constants/skills.php';
+
+require_once 'thiefAbilityBaseRmCollectionCalculator.php';
 
 class ThiefHearNoiseRmCollectionCalculator extends ThiefAbilityBaseRmCollectionCalculator {
 
@@ -41,6 +44,9 @@ class ThiefHearNoiseRmCollectionCalculator extends ThiefAbilityBaseRmCollectionC
         $racial_adjustment_hear_noise_desc = $thief_race . ' racial adjustment';
         $racial_adjustment_hear_noise_pct = $this->getThiefLookupFunction()->getRacialAdjustmentForHearNoise($thief_race_id);
         $racial_hear_noise = new RmFactor($racial_adjustment_hear_noise_desc, $racial_adjustment_hear_noise_pct);
+        if ($racial_adjustment_hear_noise_pct < 0) {
+            $racial_hear_noise->setRmCategory(ROLL_MODIFIER_PENALTY);
+        }
 
         return $racial_hear_noise;
     }
@@ -52,8 +58,13 @@ class ThiefHearNoiseRmCollectionCalculator extends ThiefAbilityBaseRmCollectionC
         }
 
         $assassin_level = $character_details->getLevelForClass(ASSASSIN);
-        if ($assassin_level >= 3) {
+        if ($assassin_level > 2) {
             return ($assassin_level - 2);
+        }
+
+        $thief_acrobat_level = $character_details->getLevelForClass(THIEF_ACROBAT);
+        if ($thief_acrobat_level > 0) {
+            return $this->getEquivalentThiefAcrobatLevel();
         }
 
         return -1;

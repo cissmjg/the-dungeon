@@ -1,12 +1,15 @@
 <?php
-require_once 'characterDetails.php';
-require_once 'playerCharacterSkillSet.php';
-require_once 'playerCharacterWeapon.php';
-require_once 'attributeMetadata.php';
-require_once 'rmFactor.php';
+require_once __DIR__ . '/../characterDetails.php';
+require_once __DIR__ . '/../playerCharacterSkillSet.php';
+require_once __DIR__ . '/../playerCharacterWeapon.php';
+require_once __DIR__ . '/../attributeMetadata.php';
+require_once __DIR__ . '/../rollModifier/rmFactor.php';
+require_once __DIR__ . '/../rollModifier/rmCategory.php';
 
 require_once __DIR__ . '/../../dbio/constants/characterClasses.php';
 require_once __DIR__ . '/../../dbio/constants/skills.php';
+
+require_once 'thiefAbilityBaseRmCollectionCalculator.php';
 
 class ThiefReadLanguageRmCollectionCalculator extends ThiefAbilityBaseRmCollectionCalculator {
 
@@ -41,6 +44,9 @@ class ThiefReadLanguageRmCollectionCalculator extends ThiefAbilityBaseRmCollecti
         $racial_adjustment_read_language_desc = $thief_race . ' racial adjustment';
         $racial_adjustment_read_language_pct = $this->getThiefLookupFunction()->getRacialAdjustmentForReadLanguages($thief_race_id);
         $racial_read_language = new RmFactor($racial_adjustment_read_language_desc, $racial_adjustment_read_language_pct);
+        if ($racial_adjustment_read_language_pct < 0) {
+            $racial_read_language->setRmCategory(ROLL_MODIFIER_PENALTY);
+        }
 
         return $racial_read_language;
     }
@@ -74,6 +80,11 @@ class ThiefReadLanguageRmCollectionCalculator extends ThiefAbilityBaseRmCollecti
             } else {
                 return ($assassin_level - 2) + $decipher_script_count;
             }
+        }
+
+        $thief_acrobat_level = $character_details->getLevelForClass(THIEF_ACROBAT);
+        if ($thief_acrobat_level > 0) {
+            return $this->getEquivalentThiefAcrobatLevel() + $decipher_script_count;;
         }
 
         // Non Thief/Assassin

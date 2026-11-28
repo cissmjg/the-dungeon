@@ -76,7 +76,7 @@ const FONT_AWESOME_LIB = "https://kit.fontawesome.com/4295d6f264.js";
         $span_tag = "<span";
 
         if (!empty($class)) {
-            $span_tag .= ' class="' . $class . "'";
+            $span_tag .= ' class="' . $class . '"';
         }
 
         $span_tag .= '>';

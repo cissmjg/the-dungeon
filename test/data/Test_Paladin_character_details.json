@@ -1,0 +1,57 @@
+{
+    "characterName": "Test Paladin",
+    "race": "Human",
+    "characterStrength": 17,
+    "characterSuperStrength": 1,
+    "characterIntelligence": 17,
+    "characterSuperIntelligence": null,
+    "star18Intelligence": null,
+    "characterWisdom": 17,
+    "characterSuperWisdom": null,
+    "characterDexterity": 17,
+    "characterSuperDexterity": 1,
+    "star18Dexterity": null,
+    "characterConstitution": 17,
+    "characterSuperConstitution": 1,
+    "characterCharisma": 17,
+    "characterSuperCharisma": 22,
+    "characterComeliness": 17,
+    "armorClass": 10,
+    "armorBulkFactor": 3,
+    "hitPoints": 13,
+    "genderIn": "M",
+    "movement": null,
+    "alignment": "Lawful Good",
+    "religion": null,
+    "deity": null,
+    "hometown": null,
+    "hit_die": null,
+    "age": null,
+    "apparent_age": null,
+    "unnatural_age": null,
+    "social_class": "UUC",
+    "height": null,
+    "weight": null,
+    "hair": null,
+    "eyes": null,
+    "siblings": null,
+    "parents_married": null,
+    "character_classes": {
+        "characterClass1": {
+            "player_character_class_id": 145,
+            "class_name": "Paladin",
+            "class_level": 4,
+            "class_id": 5,
+            "number_of_experience_points": 0,
+            "spell_classes": [
+                "Cleric"
+            ],
+            "class_icon_file_location": null,
+            "spell_type_1": {
+                "spell_type_id": 1,
+                "spell_type_name": "Cleric"
+            },
+            "spell_type_2": null
+        }
+    }
+}

@@ -1,4 +1,9 @@
 <?php
+require_once __DIR__ . '/../characterDetails.php';
+require_once __DIR__ . '/../playerCharacterSkillSet.php';
+require_once __DIR__ . '/../playerCharacterWeapon.php';
+require_once __DIR__ . '/../attributeMetadata.php';
+require_once __DIR__ . '/../rollModifier/rmFactor.php';
 
 require_once 'thiefClimbWallRmCollectionCalculator.php';
 require_once 'thiefHideInShadowRmCollectionCalculator.php';
@@ -23,7 +28,7 @@ class BarbarianClassAttributeBuilder extends ClassAttributeBuilder {
         $this->player_character_skill_set = $player_character_skill_set;
     }
 
-    private $player_character_weapon = null;
+    private $player_character_weapon;
     public function getPlayerCharacterWeapon() {
         return $this->player_character_weapon;
     }
@@ -45,6 +50,11 @@ class BarbarianClassAttributeBuilder extends ClassAttributeBuilder {
     private $hide_in_shadows_calculator;
     public function getHideInShadowsCalculator() {
         return $this->hide_in_shadows_calculator;
+    }
+
+    public function __construct($class_id, CharacterDetails $character_details) {
+        parent::__construct($class_id, $character_details);
+        $this->player_character_weapon = new PlayerCharacterWeapon();
     }
 
     public function init() {
@@ -84,22 +94,22 @@ class BarbarianClassAttributeBuilder extends ClassAttributeBuilder {
             $class_attribute_set->addClassAttribute('+1 on save versus spell');
         }
 
-        if (character_level >= 6 && $character_level < 8) {
+        if ($character_level >= 6 && $character_level < 8) {
             $class_attribute_set->addClassAttribute('Affect creatures which require a +2 or better weapon to hit');
             $class_attribute_set->addClassAttribute('+1 on save versus spell');
         }
 
-        if (character_level >= 8 && $character_level < 10) {
+        if ($character_level >= 8 && $character_level < 10) {
             $class_attribute_set->addClassAttribute('Affect creatures which require a +3 or better weapon to hit');
             $class_attribute_set->addClassAttribute('+2 on save versus spell');
         }
 
-        if (character_level >= 10 && $character_level < 12) {
+        if ($character_level >= 10 && $character_level < 12) {
             $class_attribute_set->addClassAttribute('Affect creatures which require a +4 or better weapon to hit');
             $class_attribute_set->addClassAttribute('+2 on save versus spell');
         }
 
-        if (character_level >= 12) {
+        if ($character_level >= 12) {
             $class_attribute_set->addClassAttribute('Affect creatures which require a +5 or better weapon to hit');
             $class_attribute_set->addClassAttribute('+3 on save versus spell');
         }

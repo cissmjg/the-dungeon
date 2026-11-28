@@ -126,7 +126,7 @@ class ThiefAcrobatFunctionLookup {
         return $this->no_damage_distance[$adj_character_level];
     }
 
-    public function getRacialAdjustmentForTIghtropeWalking($race_id) {
+    public function getRacialAdjustmentForTightropeWalking($race_id) {
         switch ($race_id) {
             case RACE_DWARF:
             case RACE_GRAY_DWARF:

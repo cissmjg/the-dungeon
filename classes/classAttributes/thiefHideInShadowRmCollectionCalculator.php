@@ -1,12 +1,15 @@
 <?php
-require_once 'characterDetails.php';
-require_once 'playerCharacterSkillSet.php';
-require_once 'playerCharacterWeapon.php';
-require_once 'attributeMetadata.php';
-require_once 'rmFactor.php';
+require_once __DIR__ . '/../characterDetails.php';
+require_once __DIR__ . '/../playerCharacterSkillSet.php';
+require_once __DIR__ . '/../playerCharacterWeapon.php';
+require_once __DIR__ . '/../attributeMetadata.php';
+require_once __DIR__ . '/../rollModifier/rmFactor.php';
+require_once __DIR__ . '/../rollModifier/rmCategory.php';
 
 require_once __DIR__ . '/../../dbio/constants/characterClasses.php';
 require_once __DIR__ . '/../../dbio/constants/skills.php';
+
+require_once 'thiefAbilityBaseRmCollectionCalculator.php';
 
 class ThiefHideInShadowTrapRmCollectionCalculator extends ThiefAbilityBaseRmCollectionCalculator {
 
@@ -49,6 +52,9 @@ class ThiefHideInShadowTrapRmCollectionCalculator extends ThiefAbilityBaseRmColl
         $racial_adjustment_hide_in_shadow_desc = $thief_race . ' racial adjustment';
         $racial_adjustment_hide_in_shadow_pct = $this->getThiefLookupFunction()->getRacialAdjustmentForHideInShadows($thief_race_id);
         $racial_hide_in_shadow = new RmFactor($racial_adjustment_hide_in_shadow_desc, $racial_adjustment_hide_in_shadow_pct);
+        if ($racial_adjustment_hide_in_shadow_pct < 0) {
+            $racial_hide_in_shadow->setRmCategory(ROLL_MODIFIER_PENALTY);
+        }
 
         return $racial_hide_in_shadow;
     }
@@ -57,18 +63,22 @@ class ThiefHideInShadowTrapRmCollectionCalculator extends ThiefAbilityBaseRmColl
         $dexterity_adjustment_hide_in_shadow_desc = 'Dexterity Adjustment';
         $dexterity_adjustment_hide_in_shadow_pct = $this->attribute_metadata->getHideInShadowsDexterityAdjustment();
         $dexterity_hide_in_shadow = new RmFactor($dexterity_adjustment_hide_in_shadow_desc, $dexterity_adjustment_hide_in_shadow_pct);
+        if ($dexterity_adjustment_hide_in_shadow_pct < 0) {
+            $dexterity_hide_in_shadow->setRmCategory(ROLL_MODIFIER_PENALTY);
+        }
 
         return $dexterity_hide_in_shadow;
     }
 
     private function getEquivalentHideInShadowThiefLevel(CharacterDetails $character_details, PlayerCharacterSkillSet $player_character_skill_set) {
         $thief_level = $character_details->getLevelForClass(THIEF);
+        $thief_acrobat_level = $character_details->getLevelForClass(THIEF_ACROBAT);
         $assassin_level = $character_details->getLevelForClass(ASSASSIN);
         $barbarian_level = $character_details->getLevelForClass(BARBARIAN);
         $hide_in_shadow_level = count($player_character_skill_set->getAllSkillInstances(HIDE));
         $has_stealthy = count($player_character_skill_set->getAllSkillInstances(STEALTHY)) > 0;
 
-        if ($thief_level == 0 && $assassin_level == 0 && $barbarian_level == 0 && $has_stealthy) {
+        if ($thief_level == 0 && $assassin_level == 0 && $barbarian_level == 0 && $thief_acrobat_level == 0 && $has_stealthy) {
             return 2 + $hide_in_shadow_level;   // Stealthy skill allows non 'thieves' to Hide In Shadows as a 2nd level thief
         }
 
@@ -78,6 +88,8 @@ class ThiefHideInShadowTrapRmCollectionCalculator extends ThiefAbilityBaseRmColl
             return $hide_in_shadow_level + $barbarian_level;
         } else if ($assassin_level > 2) {
             return $hide_in_shadow_level + ($assassin_level - 2);
+        } else if ($thief_acrobat_level > 0) {  // Thief Acrobats are equivalent 6th level thieves
+            return $hide_in_shadow_level + $this->getEquivalentThiefAcrobatLevel();
         }
 
         return $hide_in_shadow_level;

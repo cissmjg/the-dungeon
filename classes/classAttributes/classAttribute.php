@@ -1,5 +1,5 @@
 <?php
-require_once 'rmCollection.php';
+require_once __DIR__ . '/../rollModifier/rmCollection.php';
 
 class ClassAttribute implements JsonSerializable {
 
@@ -25,11 +25,11 @@ class ClassAttribute implements JsonSerializable {
      }
     
     public function __construct($description) {
-        $this->$description = $description;
+        $this->description = $description;
     }
 
 	// function called when encoded with json_encode
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return get_object_vars($this);
     }

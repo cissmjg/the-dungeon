@@ -24,13 +24,23 @@ class RmUIContainer {
         $this->rm_title_style = $title_style;
     }
 
+    private const DEFAULT_CONTAINER_WIDTH = '50%';
+    private $container_width = RmUIContainer::DEFAULT_CONTAINER_WIDTH;
+    public function getContainerWidth() {
+        return $this->container_width; 
+    }
+
+    public function setContainerWidth($container_width) {
+        $this->container_width = $container_width;
+    }
+
     public function __construct(RmCollection $rm_collection, $container_title) {
         $this->rmCollection = $rm_collection;
         $this->containerTitle = $container_title;
     }
 
     public function render() {
-        $output_html  = '<table style="width: 50%;">' . PHP_EOL;
+        $output_html  = '<table style="width: ' . $this->getContainerWidth() . ';">' . PHP_EOL;
         $output_html .= '<tr><td class="' . $this->getTitleStyle() . '" colspan="2">' . $this->getContainerTitle() . '</td></tr>';
         $output_html .= '<tr><th>Description</th><th>Adj</th></tr>' . PHP_EOL;
         

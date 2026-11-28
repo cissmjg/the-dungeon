@@ -8,7 +8,7 @@ class RangerClassAttributeBuilder extends ClassAttributeBuilder {
             $class_attribute_set->addClassAttributeWithTotal('Additional points of damage when fighting "giant class" creatures', $character_level);
             $class_attribute_set->addClassAttribute('Surprise opponents 50% of the time');
             $class_attribute_set->addClassAttribute('Surprised on 1 on d6');
-            $tracking_pct_total = 10 + (character_level * 10);  // UA page 21
+            $tracking_pct_total = 10 + ($character_level * 10);  // UA page 21
             if ($tracking_pct_total > 110) {
                 $tracking_pct_total = 110;
             }

@@ -1,5 +1,6 @@
 <?php
-require_once 'characterDetails.php';
+require_once __DIR__ . '/../characterDetails.php';
+
 require_once 'classAttribute.php';
 
 class ClassAttributeSet implements IteratorAggregate, JsonSerializable {
@@ -50,7 +51,7 @@ class ClassAttributeSet implements IteratorAggregate, JsonSerializable {
     }
 
 	// function called when encoded with json_encode
-    public function jsonSerialize()
+    public function jsonSerialize(): mixed
     {
         return get_object_vars($this);
     }
@@ -66,6 +67,22 @@ class ClassAttributeSet implements IteratorAggregate, JsonSerializable {
 
     public function isEmpty() {
         return count($this->classAttributeList) == 0;
+    }
+
+    public function addAll($class_attribute_list) {
+        foreach($class_attribute_list AS $class_attribute) {
+            if (!empty($class_attribute->getFrequency())) {
+                $this->addClassAttributeWithFrequency($class_attribute->getDescription(), $class_attribute->getFrequency());
+            } else if (!empty($class_attribute->getTotal())) {
+                if ($class_attribute->isCollectionEmpty()) {
+                    $this->addClassAttributeWithTotal($class_attribute->getDescription(), $class_attribute->getTotal());
+                } else {
+                    $this->addClassAttributeWithCollection($class_attribute->getDescription(), $class_attribute->getRmCollection(), $class_attribute->getTotal());
+                }
+            } else {
+                $this->addClassAttribute($class_attribute->getDescription());
+            }
+        }
     }
 }
 ?>

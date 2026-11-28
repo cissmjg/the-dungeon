@@ -605,7 +605,7 @@ class AttributeMetadata {
         }
     }
 
-    public function getStrengthHighJumpAdjusment() {
+    public function getStrengthHighJumpAdjustment() {
         // There is no code for super strength as only Thief-Acrobats will use this funcion
         return $this->strength_high_jump_adjustment[$this->character_details->getCharacterStrength()];
     }

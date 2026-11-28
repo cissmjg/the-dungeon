@@ -15,7 +15,7 @@ class DruidClassAttributeBuilder extends ClassAttributeBuilder {
             $class_attribute_set->addClassAttribute('Pass through overgrown areas without trace at normal movement rate');
         }
 
-        if (character_level >= 7) {
+        if ($character_level >= 7) {
             $class_attribute_set->addClassAttributeWithTotal('Immunity from woodland creature charm', '100%');
             $class_attribute_set->addClassAttributeWithFrequency('Shape change : reptile, bird, mammal (removes 10% to 60% hit points of damage)', '3/day');
         }

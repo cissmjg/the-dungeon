@@ -4,35 +4,30 @@ require_once 'playerCharacterSkillSet.php';
 require_once 'characterDetails.php';
 require_once 'attributeMetadata.php';
 require_once 'rowClassManager.php';
-require_once 'classAttributeBuilder.php';
 require_once 'accountClassSummary.php';
 
-require_once 'classAttributeRenderer.php';
-require_once 'noClassAttributeRenderer.php';
+require_once __DIR__ . '/classAttributes/noClassAttributeRenderer.php';
+require_once __DIR__ . '/classAttributes/classAttributeRenderer.php';
 
-require_once 'archerClassAttributeBuilder.php';
-require_once 'archerRangerClassAttributeBuilder.php';
-require_once 'barbarianClassAttributeBuilder.php';
-require_once 'clericClassAttributeBuilder.php';
-require_once 'druidClassAttributeBuilder.php';
-require_once 'elvenCavalierClassAttributeBuilder.php';
-require_once 'fighterClassAttributeBuilder.php';
-require_once 'greaterMageClassAttributeBuilder.php';
-require_once 'healerMageClassAttributeBuilder.php';
-require_once 'illusionistClassAttributeBuilder.php';
-require_once 'magicUserClassAttributeBuilder.php';
-require_once 'paladinClassAttributeBuilder.php';
-require_once 'rangerClassAttributeBuilder.php';
-require_once 'thiefClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/archerClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/archerRangerClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/barbarianClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/clericClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/druidClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/elvenCavalierClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/fighterClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/greaterMageClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/healerClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/illusionistClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/magicUserClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/paladinClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/rangerClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/thiefClassAttributeBuilder.php';
+require_once __DIR__ . '/classAttributes/thiefAcrobatClassAttributeBuilder.php';
 
 require_once __DIR__ . '/../dbio/constants/characterClasses.php';
 
 class PlayerCharacterClassAttributeRenderer {
-    protected $class_attribute_builder;
-    protected function getClassAttributeBuilder() {
-        return $this->class_attribute_builder;
-    }
-
     protected $player_character_skill_set;
     public function getPlayerCharacterSkillSet() {
         return $this->player_character_skill_set;
@@ -68,10 +63,10 @@ class PlayerCharacterClassAttributeRenderer {
             $character_class_attribute_builder = $this->getCharacterClassAttributeBuilder($class_id, $this->getCharacterDetails());
             if (!empty($character_class_attribute_builder)) {
                 $class_attribute_renderer = new ClassAttributeRenderer($this->getPlayerCharacterSkillSet(), $this->getCharacterDetails(), $this->getAttributeMetadata(), $character_class_attribute_builder, $this->getRowClassManager());
-                $output_html .= $class_attribute_renderer->render();
+                $output_html .= $class_attribute_renderer->render() . PHP_EOL;
             } else {
                 $no_class_attribute_renderer = new NoClassAttributeRenderer();
-                $output_html .=  $no_class_attribute_renderer->render($this->getRowClassManager());
+                $output_html .=  $no_class_attribute_renderer->render($this->getRowClassManager()) . PHP_EOL;
             }
         }
 
@@ -116,10 +111,16 @@ class PlayerCharacterClassAttributeRenderer {
                 return new HealerClassAttributeBuilder(HEALER, $character_details);
             case ELVEN_CAVALIER:
                 return new ElvenCavalierClassAttributeBuilder(ELVEN_CAVALIER, $character_details);
+            case THIEF_ACROBAT:
+                $thief_acrobat_class_attribute_builder = new ThiefAcrobatClassAttributeBuilder(THIEF_ACROBAT, $character_details);
+                $thief_acrobat_class_attribute_builder->setCharacterDetails($character_details);
+                $thief_acrobat_class_attribute_builder->setPlayerCharacterSkillSet($this->getPlayerCharacterSkillSet());
+                $thief_acrobat_class_attribute_builder->setAttributeMetadata($this->getAttributeMetadata());
+                return $thief_acrobat_class_attribute_builder;
             default:
                 return null;
         }
-    }   // Thief-Acrobat, New Bard
+    }
 }
 
 ?>

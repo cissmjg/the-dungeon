@@ -1,14 +1,15 @@
 <?php
-require_once 'characterDetails.php';
-require_once 'playerCharacterSkillSet.php';
-require_once 'attributeMetadata.php';
-require_once 'rmFactor.php';
+require_once __DIR__ . '/../characterDetails.php';
+require_once __DIR__ . '/../playerCharacterSkillSet.php';
+require_once __DIR__ . '/../playerCharacterWeapon.php';
+require_once __DIR__ . '/../attributeMetadata.php';
+require_once __DIR__ . '/../rollModifier/rmFactor.php';
 
 require_once 'thiefPickPocketRmCollectionCalculator.php';
 require_once 'thiefOpenLockRmCollectionCalculator.php';
 require_once 'thiefFindRemoveTrapRmCollectionCalculator.php';
-require_once 'thiefMoveSilentTrapRmCollectionCalculator.php';
-require_once 'thiefHideInShadowTrapRmCollectionCalculator.php';
+require_once 'thiefMoveSilentRmCollectionCalculator.php';
+require_once 'thiefHideInShadowRmCollectionCalculator.php';
 require_once 'thiefHearNoiseRmCollectionCalculator.php';
 require_once 'thiefClimbWallRmCollectionCalculator.php';
 require_once 'thiefReadLanguageRmCollectionCalculator.php';
@@ -33,7 +34,7 @@ class ThiefClassAttributeBuilder extends ClassAttributeBuilder {
         $this->player_character_skill_set = $player_character_skill_set;
     }
 
-    private $player_character_weapon = null;
+    private $player_character_weapon;
     public function getPlayerCharacterWeapon() {
         return $this->player_character_weapon;
     }
@@ -85,6 +86,11 @@ class ThiefClassAttributeBuilder extends ClassAttributeBuilder {
     private $read_languages_calculator;
     public function getReadLanguagesCalculator() {
         return $this->read_languages_calculator;
+    }
+
+    public function __construct($class_id, CharacterDetails $character_details) {
+        parent::__construct($class_id, $character_details);
+        $this->player_character_weapon = new PlayerCharacterWeapon();
     }
 
     public function init() {

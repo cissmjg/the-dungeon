@@ -13,7 +13,7 @@ class HealerClassAttributeBuilder extends ClassAttributeBuilder {
             $class_attribute_set->addClassAttribute('Identify general types of potions');
         }
 
-        if (character_level >= 12) {
+        if ($character_level >= 12) {
             $class_attribute_set->addClassAttribute('Read magic-user and clerical scrolls');
         }
     }
