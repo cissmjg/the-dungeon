@@ -48,11 +48,11 @@ class PlayerCharacterClassAttributeRenderer {
         return $this->row_class_manager;
     }
 
-    public function __construct(PlayerCharacterSkillSet $player_character_skill_set, CharacterDetails $character_details, AttributeMetadata $attribute_metadata, RowClassManager $row_class_manager) {
+    public function __construct(PlayerCharacterSkillSet $player_character_skill_set, CharacterDetails $character_details, AttributeMetadata $attribute_metadata) {
         $this->player_character_skill_set = $player_character_skill_set;
         $this->character_details = $character_details;
         $this->attribute_metadata = $attribute_metadata;
-        $this->row_class_manager = $row_class_manager;
+        $this->row_class_manager = new RowClassManager();
     }
 
     public function render() {

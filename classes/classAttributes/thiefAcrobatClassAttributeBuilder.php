@@ -17,7 +17,7 @@ require_once 'thiefAcrobatFallNoDamagePctRmCollectionCalculator.php';
 require_once 'thiefAcrobatFallNoDamageDistanceRmCollectionCalculator.php';
 require_once 'thiefAcrobatHighJumpRmCollectionCalculator.php';
 require_once 'thiefAcrobatPoleVaultRmCollectionCalculator.php';
-require_once 'thiefAcrobatTightRopeWalkingRmCollectionCalculator.php';
+require_once 'thiefAcrobatTightropeWalkingRmCollectionCalculator.php';
 require_once 'thiefAcrobatTumbleAttackRmCollectionCalculator.php';
 require_once 'thiefAcrobatTumbleEvadeRmCollectionCalculator.php';
 

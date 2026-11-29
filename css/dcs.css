@@ -182,16 +182,19 @@
 
 /* Character Sheet Section header (Character Attribtutes, Saving Throws, Racial Abilities etc.) */
 .csSectionHeader {
+	font-size: 1.25em;
 	width: 100%;
 	color: black;
 	background-color: lightgray;
-	text-align: center;
+	border:1px solid;
+	text-align:center;
+	font-weight: bold;
 }
 
 /* Character Attribute Container */
 .caContainer {
 	display: grid;
-	grid-template-columns: 3fr 1fr;
+	grid-template-columns: 5fr 1fr;
 	margin-top: 3px;
 	margin-bottom: 3px;
 }
@@ -202,4 +205,8 @@
 
 .caValue {
 	text-align: center;
+}
+
+.caItemLeft {
+	text-align:center;
 }

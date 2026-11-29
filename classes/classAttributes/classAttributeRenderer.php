@@ -64,7 +64,7 @@ class ClassAttributeRenderer {
 
     public function render() {
         $output_html  = HtmlHelper::buildDivStartTagWithId('', $this->getClassAttributeDivId(), false) . PHP_EOL;
-        $output_html .= HtmlHelper::buildSpanTagWithText('csSectionHeader', $this->getClassName()) . PHP_EOL;
+        $output_html .= HtmlHelper::buildDivTag('csSectionHeader', $this->getClassName()) . PHP_EOL;
         $output_html .= $this->renderClassAttributes() . PHP_EOL;
         $output_html .= HtmlHelper::buildDivEndTag();
 
