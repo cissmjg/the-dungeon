@@ -179,3 +179,34 @@
 .rm-indented-chevron {
 	padding-right: 5px; padding-left: 5px;
 }
+
+/* Character Sheet Section header (Character Attribtutes, Saving Throws, Racial Abilities etc.) */
+.csSectionHeader {
+	font-size: 1.25em;
+	width: 100%;
+	color: black;
+	background-color: lightgray;
+	border:1px solid;
+	text-align:center;
+	font-weight: bold;
+}
+
+/* Character Attribute Container */
+.caContainer {
+	display: grid;
+	grid-template-columns: 5fr 1fr;
+	margin-top: 3px;
+	margin-bottom: 3px;
+}
+
+.caDescription {
+	text-align: left;
+}
+
+.caValue {
+	text-align: center;
+}
+
+.caItemLeft {
+	text-align:center;
+}

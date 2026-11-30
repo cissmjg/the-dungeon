@@ -13,7 +13,7 @@ class AccountClassSummary implements JsonSerializable, Stringable {
 	private $spell_type_1;
 	private $spell_type_2;
 	
-	function __construct($class_name, $class_level, $spell_classes) {
+	public function __construct($class_name, $class_level, $spell_classes) {
 		$this->class_name = $class_name;
 		$this->class_level = $class_level;
 		$this->spell_classes = $spell_classes;

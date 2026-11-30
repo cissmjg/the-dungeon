@@ -20,6 +20,7 @@ require_once __DIR__ . '/classes/playerCharacterSkillSet.php';
 require_once __DIR__ . '/classes/playerCharacterWeaponSet.php';
 require_once __DIR__ . '/classes/combatSummaryRendererDefault.php';
 require_once __DIR__ . '/classes/combatSummaryRendererUserDefined.php';
+require_once __DIR__ . '/classes/playerCharacterClassAttributeRenderer.php';
 
 require_once __DIR__ . '/dbio/constants/skills.php';
 require_once __DIR__ . '/dbio/constants/weaponType.php';
@@ -65,6 +66,8 @@ if ($combat_summary_renderer->isEmpty()) {
 	$combat_summary_renderer = new CombatSummaryRendererDefault($player_character_weapon_set, $player_character_skill_set, $character_details, $attribute_metadata, $two_weapon_fighting_configuration_set);
 }
 
+$class_attributes_renderer = new PlayerCharacterClassAttributeRenderer($player_character_skill_set, $character_details, $attribute_metadata);
+
 $action_bar = buildActionBar($player_name, $character_name, $character_details);
 
 $nf = new NumberFormatter('en_US', NumberFormatter::ORDINAL);
@@ -101,21 +104,16 @@ echo $html_header;
 	</tr>
 </table>
 <div>&nbsp;</div>
-<span style="font-weight: bold;">Combat Summary</span>
+<span style="font-weight: bold; font-size: 1.25em;">Combat Summary</span>
 <?php
 	$combat_summary_renderer->render();
 ?>
 <div class="characterSheetContainer">
 	<div class="characterSheetColumn">
-		<table cellspacing="0" class="tableLayout">
-			<tr>
-				<td colspan="2" class="tableHeader">Class Abilities</td>
-			</tr>
-			<tr>
-				<td width="75%" class="tableHeader">Type</td>
-				<td width="25%" class="tableHeader">Total</td>
-			</tr>
-		</table>
+		<div class="csSectionHeader">Class Abilities</div>
+		<?php
+			echo $class_attributes_renderer->render();
+		?>
 		<div>&nbsp;</div>
 		<table cellspacing="0" class="tableLayout">
 			<tr>
