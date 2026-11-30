@@ -116,10 +116,7 @@
             if (count($subset) == 0) {
                 return true;
             }
-            print_r(count($subset));
-            print_r($subset);
-            print_r($superset);
-            array_diff($subset, $superset);
+
             // array_diff returns elements in $subset not found in $superset
             return empty(array_diff($subset, $superset));
         }

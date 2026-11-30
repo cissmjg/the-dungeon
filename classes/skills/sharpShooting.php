@@ -19,8 +19,6 @@
             $this->weapon_detail = $weapon_detail;
         }
 
-        private $character_details;
-
         protected function classAndLevelSatisfied(\SkillDetail $skill_detail, \CharacterDetails $character_details) {
             $this->character_details = $character_details;
             if ($character_details->isArcherType() && $character_details->getFighterTypeLevel() >= 3) {
