@@ -7,7 +7,7 @@ class ArcherRangerClassAttributeBuilder extends ClassAttributeBuilder {
         $class_attribute_set = $this->getClassAttributeSet();
         
         if ($character_level >= 1) {
-            $class_attribute_set->addClassAttributeWithTotal('Additional points of damage when fighting "giant class" creatures<br>bugbear, cyclopskin, dune stalker, ettin, flind, giant, gibberling, gnoll, goblin, grimlock, hobgoblin, kobold, meazel, norker, ogre, ogre mage, ogrillon, orc, quaggoth, tasloi, troll, xvart', $character_level);
+            $class_attribute_set->addClassAttributeWithTotal('Additional points of damage when fighting "giant class" creatures<br><strong>Giant class</strong>: bugbear, cyclopskin, dune stalker, ettin, flind, giant, gibberling, gnoll, goblin, grimlock, hobgoblin, kobold, meazel, norker, ogre, ogre mage, ogrillon, orc, quaggoth, tasloi, troll, xvart', $character_level);
 
             $class_attribute_set->addClassAttribute('Surprise opponents 50% of the time (d6, score 1 through 3)');
 
