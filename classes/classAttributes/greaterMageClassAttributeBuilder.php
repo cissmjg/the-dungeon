@@ -9,7 +9,6 @@ class GreaterMageClassAttributeBuilder extends ClassAttributeBuilder {
         $class_attribute_set = $this->getClassAttributeSet();
 
         if ($character_level >= 1) {
-            $class_attribute_set->addClassAttribute('Gain a new language: Druidic Cant');
             $class_attribute_set->addClassAttributeWithFrequency('<a style="color: dodgerblue;" href="' . GreaterMageClassAttributeBuilder::ESP_URL . '" target="_blank">ESP</a> Cost : 1 Spell point', '1 Turn');
             $class_attribute_set->addClassAttributeWithFrequency('<a style="color: dodgerblue;" href="' . GreaterMageClassAttributeBuilder::LEVITATE_URL . '" target="_blank">Levitate</a> Cost : 1 Spell point', '1 Turn');
         }
