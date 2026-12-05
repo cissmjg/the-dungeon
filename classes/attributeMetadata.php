@@ -379,7 +379,7 @@ class AttributeMetadata {
         $this->super_dexterity_find_remove_traps_adjustment[20] = 6;
         $this->super_dexterity_find_remove_traps_adjustment[40] = 7;
         $this->super_dexterity_find_remove_traps_adjustment[60] = 8;
-        $this->super_dexterity_find_remove_traps_adjustment[70] = 9;
+        $this->super_dexterity_find_remove_traps_adjustment[80] = 9;
         $this->super_dexterity_find_remove_traps_adjustment[100] = 10;
         
         $this->super_dexterity_move_silently_adjustment[20] = 10;
