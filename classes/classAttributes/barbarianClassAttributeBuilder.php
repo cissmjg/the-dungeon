@@ -82,7 +82,7 @@ class BarbarianClassAttributeBuilder extends ClassAttributeBuilder {
             $class_attribute_set->addClassAttributeWithTotal('Detect Illusion', sprintf("%d%%", $detect_illusion));
 
             $max_detect_magic = 90;     // Maximum value for Detect Magic is 90%
-            $detect_magic = min($character_level * 5, $max_detect_magic);
+            $detect_magic = min(25 + (($character_level - 1) * 5), $max_detect_magic);
             $class_attribute_set->addClassAttributeWithTotal('Detect Magic', sprintf("%d%%", $detect_magic));
 
             $class_attribute_set->addClassAttribute('Leadership: add level to Charisma when dealing with other barbarians');

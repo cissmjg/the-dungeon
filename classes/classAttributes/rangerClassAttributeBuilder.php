@@ -5,7 +5,7 @@ class RangerClassAttributeBuilder extends ClassAttributeBuilder {
         $class_attribute_set = $this->getClassAttributeSet();
 
         if ($character_level >= 1) {
-            $class_attribute_set->addClassAttributeWithTotal('Additional points of damage when fighting "giant class" creatures', $character_level);
+            $class_attribute_set->addClassAttributeWithTotal('Additional points of damage when fighting "giant class" creatures<br><strong>Giant class</strong>: bugbear, cyclopskin, dune stalker, ettin, flind, giant, gibberling, gnoll, goblin, grimlock, hobgoblin, kobold, meazel, norker, ogre, ogre mage, ogrillon, orc, quaggoth, tasloi, troll, xvart', $character_level);
             $class_attribute_set->addClassAttribute('Surprise opponents 50% of the time');
             $class_attribute_set->addClassAttribute('Surprised on 1 on d6');
             $tracking_pct_total = 10 + ($character_level * 10);  // UA page 21
