@@ -199,10 +199,10 @@ class ActionBarHelper {
         return $url;
     }
 
-    static function buildEditSkillsIcon($player_name, $character_name) {
+    static function buildEditPlayerCharacterSkillsIcon($player_name, $character_name) {
         $output_html = '';
         $url = ActionBarHelper::buildEditSkillsUrl($player_name, $character_name);
-        $edit_skills_icon = '<span class="fa-solid fa-school" style="cursor: pointer;" title="Edit Skills"></span>';
+        $edit_skills_icon = '<span class="fa-solid fa-transporter" style="cursor: pointer; color: black;" title="Edit Skills"></span>';
         $output_html .= '<a href="' . $url . '">' . $edit_skills_icon . '</a>';
 
         return $output_html;
