@@ -301,7 +301,7 @@ switch($character_action) {
 		// Get the Character's Skill ID
 		getPlayerCharacterSkillId($errors, $input);
 
-		$url_delete_skill = CurlHelper::buildUrl('deleteCharacterSkill');
+		$url_delete_skill = CurlHelper::buildUrlDbioDirectory('deletePlayerCharacterSkill');
 		$params_delete_skill = buildDeleteCharacterSkillsParams($input);
 		$raw_result = CurlHelper::performGetRequest($url_delete_skill, $params_delete_skill);
 		$result = json_decode($raw_result);
@@ -1702,7 +1702,7 @@ function buildDeleteCharacterSkillsParams($input) {
 	$params[PLAYER_NAME] = $input[PLAYER_NAME];
 	$params[CHARACTER_NAME] = $input[CHARACTER_NAME];
 	$params[PLAYER_CHARACTER_SKILL_ID] = $input[PLAYER_CHARACTER_SKILL_ID];
-	$params[SESSION_COOKIE_NAME] = $_COOKIE[SESSION_COOKIE_NAME];
+	//$params[SESSION_COOKIE_NAME] = $_COOKIE[SESSION_COOKIE_NAME];
 	
 	return $params;
 }
