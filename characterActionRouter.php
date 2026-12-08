@@ -319,7 +319,7 @@ switch($character_action) {
 			die(json_encode($errors));
 		}
 
-	case CHARACTER_ACTION_ADD_SKILLS:
+	case CHARACTER_ACTION_ADD_SKILL:
 		// Get player name
 		getPlayerName($errors, $input);
 
@@ -349,7 +349,7 @@ switch($character_action) {
 		$raw_result = CurlHelper::performGetRequest($url_add_skill, $params_add_skill);
 		$result = json_decode($raw_result);
 		if (str_starts_with($result[0], "SUCCESS|")) {
-			$location_header = buildEditWeaponTalentsRedirect($input);
+			$location_header = buildEditSkillsRedirect($input);
 			header($location_header);
 			exit;
 		} else {
@@ -1472,7 +1472,7 @@ function buildEditWeaponTalentsRedirect($input) {
 }
 
 function buildEditSkillsRedirect($input) {
-	$redirect_url = CurlHelper::buildUrl('editSkills');
+	$redirect_url = CurlHelper::buildUrl('editPlayerCharacterSkills');
 	$redirect_url = CurlHelper::addParameter($redirect_url, PLAYER_NAME, $input[PLAYER_NAME]);
 	$redirect_url = CurlHelper::addParameter($redirect_url, CHARACTER_NAME, $input[CHARACTER_NAME]);
 
@@ -1694,15 +1694,6 @@ function buildEditWeaponTalentsParams($input) {
 	$params[CHARACTER_NAME] = $input[CHARACTER_NAME];
 	$params[SESSION_COOKIE_NAME] = $_COOKIE[SESSION_COOKIE_NAME];
 
-	return $params;
-}
-
-function buildEditSkillsParams($input) {
-	$params = [];
-	$params[PLAYER_NAME] = $input[PLAYER_NAME];
-	$params[CHARACTER_NAME] = $input[CHARACTER_NAME];
-	$params[SESSION_COOKIE_NAME] = $_COOKIE[SESSION_COOKIE_NAME];
-	
 	return $params;
 }
 
